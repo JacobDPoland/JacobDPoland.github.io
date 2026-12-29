@@ -1,0 +1,134 @@
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\pdfgentounicode=1
+
+\newcommand{\resumeItem}[1]{\item\small{{#1 \vspace{-2pt}}}}
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\begin{document}
+
+\begin{center}
+    \textbf{\Huge \scshape Jacob Poland} \\ \vspace{1pt}
+    \small \href{mailto:JacobDPoland@gmail.com}{JacobDPoland@gmail.com} $|$ 
+    \href{https://www.linkedin.com/in/jacobdpoland/}{linkedin.com/in/jacobdpoland}
+\end{center}
+
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Texas A\&M University-Corpus Christi}{Corpus Christi, TX}
+    {B.S. in Computer Science (Cybersecurity and Infrastructure), GPA: 3.6}{May 2027}
+  \resumeSubheading
+    {Del Mar College}{Corpus Christi, TX}
+    {Associate of Arts in General Studies, GPA: 3.9}{May 2019}
+\resumeSubHeadingListEnd
+
+\section{Technical Skills}
+\resumeSubHeadingListStart
+  \resumeItem{\textbf{Languages:} C\#, SQL, Python, JavaScript, Java, C++, and Batch}
+  \resumeItem{\textbf{Web and Data:} ASP.NET, Next.js (React), PostgreSQL (schema design, joins, and aggregations), and data pipelines}
+  \resumeItem{\textbf{Developer and AI Tools:} Git, Docker, and Claude Code for AI-assisted development}
+  \resumeItem{\textbf{Systems and Networking:} Linux and Windows administration, TCP/IP, and network troubleshooting}
+  \resumeItem{\textbf{Certifications:} CompTIA Security+ and CompTIA A+}
+\resumeSubHeadingListEnd
+
+\section{Experience}
+\resumeSubHeadingListStart
+
+  \resumeSubheading
+    {Undergraduate IoT Researcher}{Aug 2025 -- Present}
+    {Texas A\&M AgriLife}{Corpus Christi, TX}
+  \resumeItemListStart
+    \resumeItem{Developed, wired, deployed, and maintained a \textbf{solar-powered} \textbf{Arduino} and \textbf{ESP32} sensor system.}
+    \resumeItem{Sole developer of an internal \textbf{web application} and data pipeline moving sensor data into a \textbf{PostgreSQL} database and a \textbf{Next.js} dashboard, owning the \textbf{full development lifecycle} from requirements through deployment.}
+    \resumeItem{Designed the database schema and wrote \textbf{SQL} queries using joins and aggregations.}
+    \resumeItem{\textbf{Tests and debugs} continuously to identify and resolve defects before deployment.}
+    \resumeItem{Ensures data quality by validating sensor output against team-collected ground-truth data.}
+    \resumeItem{Presents system progress and results to the \textbf{non-technical} agronomy supervisors who use the system.}
+    \resumeItem{Provides Linux administration support for the team's GIS server.}
+  \resumeItemListEnd
+
+  \resumeSubheading
+    {AgTech Research Intern}{May 2025 -- July 2025}
+    {Conrad Blucher Institute}{Corpus Christi, TX}
+  \resumeItemListStart
+    \resumeItem{\textbf{Led a team} to prototype a cost-efficient IoT soil monitoring system.}
+    \resumeItem{Programmed microcontrollers to query sensor probes and log data to the \textbf{cloud}.}
+  \resumeItemListEnd
+
+  \resumeSubheading
+    {IT Technician}{May 2024 -- May 2025}
+    {TAMUCC IT Department}{Corpus Christi, TX}
+  \resumeItemListStart
+    \resumeItem{Gathered requirements from university \textbf{end users} and delivered solutions on Windows systems.}
+    \resumeItem{\textbf{Automated} two record-keeping processes using Python and Batch scripts.}
+    \resumeItem{Deployed and configured \textbf{150+} Windows workstations for university employees.}
+  \resumeItemListEnd
+
+  \resumeSubheading
+    {Configuration Manager}{Aug 2024 -- Dec 2024}
+    {SMRT Vocab}{Corpus Christi, TX}
+  \resumeItemListStart
+    \resumeItem{Built a language-learning app in \textbf{object-oriented} Python with a \textbf{team of seven}.}
+    \resumeItem{Managed the project's \textbf{Git} repository, integrated team members' work, and onboarded team members.}
+    \resumeItem{Authored \textbf{requirements documentation} and translated it into technical designs.}
+  \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+\section{Activities}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Islander Cyber Society}{2026 -- Present}
+    {Member}{Texas A\&M University-Corpus Christi}
+  \resumeItemListStart
+    \resumeItem{Competes in the \textbf{National Cyber League (NCL)}, a national collegiate capture-the-flag competition aligned with CompTIA Security+ and the NIST NICE framework.}
+    \resumeItem{Solves challenges in Cryptography, Open Source Intelligence, Forensics, and Enumeration \& Exploitation.}
+  \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\end{document}
