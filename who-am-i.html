@@ -4,11 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Who am I</title>
-<meta name="claude:search" content="A two-player yes or no guessing game for phones. One person holds a card to peek at a random famous person or fictional character, and the other asks yes or no questions to work it out. It has 50 real people and 50 characters, a question counter and scores, on a hot pink page with a big yellow card. Similar to 20 Questions, Heads Up or Headbanz.">
+<meta name="claude:search" content="A two-player yes or no guessing game for phones. One person holds a card to peek at a random famous person or fictional character, and the other asks yes or no questions to work it out. It has 50 real people and 50 characters, a question counter and scores, on a deep indigo page with a big coral card. Similar to 20 Questions, Heads Up or Headbanz.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@500;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ff4f9a,#4a0c2b);--ink:light-dark(#2b0418,#ffe9f3);--card:#ffe14a;--dark:#2b0418;--yes:#5ff0b0;--no:#fff}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#262b6e;--ink:#f5f3ff;--card:#ff9f87;--dark:#15183f;--yes:#a5ecd3;--no:#dcdefc}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -27,8 +26,8 @@ header{display:flex;justify-content:space-between;align-items:center;gap:10px}
 h1{font:400 32px/1.05 "Dela Gothic One",Figtree,sans-serif;margin:0}
 #score{font-weight:800;text-align:right}
 #modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-#modes button{min-height:44px;font-size:15px;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-#modes button[aria-pressed=true]{background:var(--dark);color:#fff;box-shadow:inset 0 0 0 2px var(--dark)}
+#modes button{min-height:44px;font-size:15px;background:#363c8a;color:var(--ink)}
+#modes button[aria-pressed=true]{background:var(--ink);color:var(--dark)}
 </style>
 <header><h1>Who am I?</h1><div id="score"></div></header>
 <div id="modes" role="group" aria-label="Who is in the deck">
@@ -42,7 +41,7 @@ h1{font:400 32px/1.05 "Dela Gothic One",Figtree,sans-serif;margin:0}
 #small{font-weight:700;font-size:17px;max-width:30ch}
 </style>
 <button id="card" aria-describedby="small">
-<svg id="face" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#2b0418"/><path d="M100 8a92 92 0 0 1 0 184c40-40 40-144 0-184z" fill="#4a0c2b"/><ellipse cx="66" cy="78" rx="19" ry="25" fill="#fff"/><ellipse cx="134" cy="78" rx="19" ry="25" fill="#fff"/><circle cx="72" cy="84" r="10" fill="#2b0418"/><circle cx="140" cy="84" r="10" fill="#2b0418"/><path d="M68 140q34 22 66-6" fill="none" stroke="#ff4f9a" stroke-width="11" stroke-linecap="round"/></svg>
+<svg id="face" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#15183f"/><path d="M100 8a92 92 0 0 1 0 184c40-40 40-144 0-184z" fill="#262b6e"/><ellipse cx="66" cy="78" rx="19" ry="25" fill="#fff"/><ellipse cx="134" cy="78" rx="19" ry="25" fill="#fff"/><circle cx="72" cy="84" r="10" fill="#15183f"/><circle cx="140" cy="84" r="10" fill="#15183f"/><path d="M68 140q34 22 66-6" fill="none" stroke="#ff9f87" stroke-width="11" stroke-linecap="round"/></svg>
 <span id="big">Hold to peek</span><span id="small">Answerer only. Let go to hide it.</span>
 </button>
 <style>
@@ -50,8 +49,8 @@ h1{font:400 32px/1.05 "Dela Gothic One",Figtree,sans-serif;margin:0}
 #count b{font:400 30px "Dela Gothic One",Figtree,sans-serif}
 #undo{min-height:44px;font-size:15px;background:transparent;color:var(--ink);text-decoration:underline}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#yes,#no{min-height:64px;font-size:22px}#yes{background:var(--yes)}
-#got{background:var(--dark);color:#fff}
+#yes,#no{min-height:64px;font-size:22px}#yes{background:var(--yes)}#no{background:var(--no)}
+#got{background:var(--card)}#give{background:#363c8a;color:var(--ink)}
 #next{background:var(--card);min-height:64px;font-size:20px}
 #how{margin:0;font-size:15px}
 </style>
