@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who am I</title>
+<meta name="claude:search" content="A two-player yes or no guessing game for phones. One person holds a card to peek at a random famous person or fictional character, and the other asks yes or no questions to work it out. It has 50 real people and 50 characters, a question counter and scores, on a hot pink page with a big yellow card. Similar to 20 Questions, Heads Up or Headbanz.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ff4f9a,#4a0c2b);--ink:light-dark(#2b0418,#ffe9f3);--card:#ffe14a;--dark:#2b0418;--yes:#5ff0b0;--no:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:520px;min-height:100%;margin:auto;padding:14px 16px 20px;display:flex;flex-direction:column;gap:12px}
+button{font:800 17px Figtree,system-ui,sans-serif;color:var(--dark);background:#fff;border:0;border-radius:14px;min-height:52px;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{font:400 32px/1.05 "Dela Gothic One",Figtree,sans-serif;margin:0}
+#score{font-weight:800;text-align:right}
+#modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#modes button{min-height:44px;font-size:15px;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+#modes button[aria-pressed=true]{background:var(--dark);color:#fff;box-shadow:inset 0 0 0 2px var(--dark)}
+</style>
+<header><h1>Who am I?</h1><div id="score"></div></header>
+<div id="modes" role="group" aria-label="Who is in the deck">
+<button id="m-all" data-m="all">Everyone</button><button id="m-real" data-m="real">Real</button><button id="m-fic" data-m="fic">Fictional</button>
+</div>
+<style>
+#card{flex:1;min-height:300px;width:100%;background:var(--card);border-radius:28px;box-shadow:0 10px 0 var(--dark);padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+#card.open{background:#fff}
+#card svg{width:min(46vw,190px);height:auto}
+#big{font:400 clamp(28px,9vw,46px)/1.08 "Dela Gothic One",Figtree,sans-serif;overflow-wrap:break-word;max-width:100%}
+#small{font-weight:700;font-size:17px;max-width:30ch}
+</style>
+<button id="card" aria-describedby="small">
+<svg id="face" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#2b0418"/><path d="M100 8a92 92 0 0 1 0 184c40-40 40-144 0-184z" fill="#4a0c2b"/><ellipse cx="66" cy="78" rx="19" ry="25" fill="#fff"/><ellipse cx="134" cy="78" rx="19" ry="25" fill="#fff"/><circle cx="72" cy="84" r="10" fill="#2b0418"/><circle cx="140" cy="84" r="10" fill="#2b0418"/><path d="M68 140q34 22 66-6" fill="none" stroke="#ff4f9a" stroke-width="11" stroke-linecap="round"/></svg>
+<span id="big">Hold to peek</span><span id="small">Answerer only. Let go to hide it.</span>
+</button>
+<style>
+#count{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-weight:700}
+#count b{font:400 30px "Dela Gothic One",Figtree,sans-serif}
+#undo{min-height:44px;font-size:15px;background:transparent;color:var(--ink);text-decoration:underline}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#yes,#no{min-height:64px;font-size:22px}#yes{background:var(--yes)}
+#got{background:var(--dark);color:#fff}
+#next{background:var(--card);min-height:64px;font-size:20px}
+#how{margin:0;font-size:15px}
+</style>
+<div id="count"><span><b id="n">0</b> questions asked</span><button id="undo">Undo</button></div>
+<div id="play">
+<div class="row"><button id="yes">Yes</button><button id="no">No</button></div>
+<div class="row" style="margin-top:10px"><button id="got">Guessed it</button><button id="give">Give up</button></div>
+</div>
+<button id="next" hidden>Next round, swap phones</button>
+<p id="how">The guesser asks out loud. The answerer taps Yes or No to keep count. Fewest questions wins.</p>
+</main>
+<script>
+{
+const real=`Taylor Swift|Singer
+Drake|Rapper
+Kendrick Lamar|Rapper
+Bad Bunny|Singer and rapper
+Billie Eilish|Singer
+Olivia Rodrigo|Singer and actor
+Sabrina Carpenter|Singer and actor
+Ariana Grande|Singer and actor
+Beyoncé|Singer
+Rihanna|Singer
+Travis Scott|Rapper
+Tyler, the Creator|Rapper
+SZA|Singer
+Doja Cat|Rapper and singer
+The Weeknd|Singer
+Harry Styles|Singer and actor
+Justin Bieber|Singer
+Nicki Minaj|Rapper
+Post Malone|Singer and rapper
+Snoop Dogg|Rapper
+Zendaya|Actor
+Tom Holland|Actor
+Timothée Chalamet|Actor
+Sydney Sweeney|Actor
+Jenna Ortega|Actor
+Millie Bobby Brown|Actor
+Pedro Pascal|Actor
+Ryan Reynolds|Actor
+Ryan Gosling|Actor
+Margot Robbie|Actor
+Jacob Elordi|Actor
+Florence Pugh|Actor
+Robert Downey Jr.|Actor
+Leonardo DiCaprio|Actor
+Dwayne Johnson|Actor and wrestler
+Kevin Hart|Comedian and actor
+Adam Sandler|Comedian and actor
+Jack Black|Actor and musician
+Will Smith|Actor and rapper
+Keanu Reeves|Actor
+Selena Gomez|Singer and actor
+Emma Watson|Actor
+Robert Pattinson|Actor
+Michael B. Jordan|Actor
+Anya Taylor-Joy|Actor
+MrBeast|YouTuber
+Kai Cenat|Streamer
+Kim Kardashian|Reality TV star
+LeBron James|Basketball player
+Gordon Ramsay|Chef and TV host`;
+const fic=`Spider-Man|Marvel
+Iron Man|Marvel
+Deadpool|Marvel
+Wolverine|Marvel
+Thanos|Marvel
+Batman|DC
+The Joker|DC
+Harley Quinn|DC
+Superman|DC
+Homelander|The Boys
+Eleven|Stranger Things
+Wednesday Addams|Wednesday
+Walter White|Breaking Bad
+Michael Scott|The Office
+Rue Bennett|Euphoria
+Harry Potter|Harry Potter
+Hermione Granger|Harry Potter
+Voldemort|Harry Potter
+Katniss Everdeen|The Hunger Games
+Edward Cullen|Twilight
+Percy Jackson|Percy Jackson
+Darth Vader|Star Wars
+Grogu (Baby Yoda)|The Mandalorian
+Jack Sparrow|Pirates of the Caribbean
+Barbie|Barbie
+Regina George|Mean Girls
+Shrek|Shrek
+Donkey|Shrek
+Elsa|Frozen
+Moana|Moana
+Buzz Lightyear|Toy Story
+Lightning McQueen|Cars
+Gru|Despicable Me
+Po|Kung Fu Panda
+SpongeBob SquarePants|SpongeBob SquarePants
+Patrick Star|SpongeBob SquarePants
+Rick Sanchez|Rick and Morty
+Homer Simpson|The Simpsons
+Peter Griffin|Family Guy
+Eric Cartman|South Park
+Aang|Avatar: The Last Airbender
+Zuko|Avatar: The Last Airbender
+Naruto Uzumaki|Naruto
+Goku|Dragon Ball
+Monkey D. Luffy|One Piece
+Satoru Gojo|Jujutsu Kaisen
+Pikachu|Pokémon
+Mario|Super Mario
+Sonic|Sonic the Hedgehog
+Scooby-Doo|Scooby-Doo`;
+const parse=(s,t)=>s.split('\n').map(l=>{const[a,b]=l.split('|');return{a,b,t}});
+const all=[...parse(real,'real'),...parse(fic,'fic')];
+const $=i=>document.getElementById(i),KEY='whoami1';
+let s={mode:'all',seen:[],cur:null,n:0,done:'',wins:0,rounds:0};
+const ok=x=>x&&Array.isArray(x.seen)&&all.some(c=>c.a===x.cur);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}};
+const cur=()=>all.find(c=>c.a===s.cur);
+function deal(){
+  const pool=all.filter(c=>s.mode==='all'||c.t===s.mode);
+  let left=pool.filter(c=>!s.seen.includes(c.a));
+  if(!left.length){s.seen=s.seen.filter(a=>!pool.some(c=>c.a===a));left=pool.filter(c=>c.a!==s.cur)}
+  s.cur=left[Math.floor(Math.random()*left.length)].a;
+  s.seen.push(s.cur);s.n=0;s.done='';draw();
+}
+let peek=false;
+function draw(){
+  const c=cur(),show=peek||!!s.done;
+  $('card').classList.toggle('open',show);
+  $('face').style.display=show?'none':'';
+  $('big').textContent=show?c.a:'Hold to peek';
+  $('small').textContent=s.done==='win'?`Guessed in ${s.n} question${s.n===1?'':'s'}. ${c.b}`:show?`${c.t==='real'?'Real person':'Fictional'}. ${c.b}`:'Answerer only. Let go to hide it.';
+  $('n').textContent=s.n;
+  $('undo').disabled=!s.n||!!s.done;
+  $('play').hidden=!!s.done;$('next').hidden=!s.done;
+  $('score').textContent=s.rounds?`${s.wins} of ${s.rounds} guessed`:'';
+  document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===s.mode));
+  save();
+}
+const setPeek=v=>{if(peek!==v){peek=v;draw()}};
+const card=$('card');
+card.addEventListener('pointerdown',e=>{try{card.setPointerCapture(e.pointerId)}catch{}setPeek(true)});
+for(const t of['pointerup','pointercancel','lostpointercapture','blur'])card.addEventListener(t,()=>setPeek(false));
+card.addEventListener('contextmenu',e=>e.preventDefault());
+card.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();setPeek(true)}});
+card.addEventListener('keyup',()=>setPeek(false));
+document.addEventListener('visibilitychange',()=>setPeek(false));
+const ask=()=>{s.n++;draw()};
+$('yes').onclick=ask;$('no').onclick=ask;
+$('undo').onclick=()=>{if(s.n)s.n--;draw()};
+const end=w=>{s.done=w?'win':'lose';s.rounds++;if(w)s.wins++;draw()};
+$('got').onclick=()=>end(true);$('give').onclick=()=>end(false);
+$('next').onclick=deal;
+$('modes').onclick=e=>{const m=e.target.dataset.m;if(m&&m!==s.mode){s.mode=m;deal()}};
+const start=d=>{
+  let o=ok(d)?d:null;
+  if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
+  if(ok(o)){s={...s,...o};draw()}else deal();
+};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>s);
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
